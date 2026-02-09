@@ -1,0 +1,103 @@
+<?xml version="1.0" ?>
+<robot name="simple_human_arm">
+
+  <!-- Shoulder base -->
+  <link name="shoulder_link">
+    <visual>
+      <geometry><sphere radius="0.05"/></geometry>
+      <origin xyz="0 0 0"/>
+      <material name="gray"><color rgba="0.7 0.7 0.7 1"/></material>
+    </visual>
+  </link>
+
+  <!-- Shoulder pitch -->
+  <joint name="shoulder_pitch" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="shoulder_pitch_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="100" velocity="2"/>
+  </joint>
+
+  <link name="shoulder_pitch_link">
+    <visual>
+      <geometry><box size="0.1 0.1 0.1"/></geometry>
+    </visual>
+  </link>
+
+  <!-- Shoulder roll -->
+  <joint name="shoulder_roll" type="revolute">
+    <parent link="shoulder_pitch_link"/>
+    <child link="shoulder_roll_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="100" velocity="2"/>
+  </joint>
+
+  <link name="shoulder_roll_link">
+    <visual>
+      <geometry><box size="0.1 0.1 0.1"/></geometry>
+    </visual>
+  </link>
+
+  <!-- Upper arm -->
+  <joint name="upperarm" type="revolute">
+    <parent link="shoulder_roll_link"/>
+    <child link="upperarm_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="100" velocity="2"/>
+  </joint>
+
+  <link name="upperarm_link">
+    <visual>
+      <geometry><capsule radius="0.035" length="0.25"/></geometry>
+      <origin xyz="0 0 -0.125" rpy="0 0 0"/>
+    </visual>
+  </link>
+
+  <!-- Elbow -->
+  <joint name="elbow" type="revolute">
+    <parent link="upperarm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 0 -0.25" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.3" upper="2.3" effort="100" velocity="2"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual>
+      <geometry><capsule radius="0.03" length="0.22"/></geometry>
+      <origin xyz="0 0 -0.11"/>
+    </visual>
+  </link>
+
+  <!-- Wrist yaw -->
+  <joint name="wrist_yaw" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_yaw_link"/>
+    <origin xyz="0 0 -0.22"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.3" upper="2.3"/>
+  </joint>
+
+  <link name="wrist_yaw_link">
+    <visual>
+      <geometry><box size="0.05 0.05 0.05"/></geometry>
+    </visual>
+  </link>
+
+  <!-- Hand -->
+  <joint name="hand" type="fixed">
+    <parent link="wrist_yaw_link"/>
+    <child link="hand_link"/>
+    <origin xyz="0 0 -0.07"/>
+  </joint>
+
+  <link name="hand_link">
+    <visual>
+      <geometry><box size="0.1 0.06 0.02"/></geometry>
+    </visual>
+  </link>
+
+</robot>
